@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import PageLayout from '../layouts/PageLayout.astro';
+
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+import aboutImage from '../assets/daniel-leone-g30P1zcOzXo-unsplash.jpg';
+
+const PAGE_TITLE = "About Us";
+---
+
+<PageLayout title={PAGE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="flex items-center justify-between mt-8 md:mt-16 mb-12">
+        <div class="prose text-xl">
+            <h1>{PAGE_TITLE}</h1>
+            
+            <Image src={aboutImage} alt="About Astro Adventure" class:list={["rounded-lg transition-all", "group-hover:shadow-lg group-hover:opacity-90"]} />
+
+            <p>Astro Adventure is dedicated to delivering smart, sustainable electrical solutions. We combine technical expertise with a customer-first mindset to power homes, businesses, and communities.</p>
+
+            <h2>Our Mission</h2>
+            <p>We create reliable, efficient electrical systems that support innovation while reducing environmental impact.</p>
+
+            <h2>Our Team</h2>
+            <p>Our multidisciplinary team includes engineers, project managers, and sustainability experts who work together to bring every project to life.</p>
+
+            <h2>What We Value</h2>
+            <ul>
+                <li>Quality craftsmanship</li>
+                <li>Transparent communication</li>
+                <li>Continuous improvement</li>
+            </ul>
+        </div>
+    </section>
+</PageLayout>

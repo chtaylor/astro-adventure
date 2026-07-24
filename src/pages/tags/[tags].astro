@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tagMap = new Map();
+  
+  posts.forEach((post) => {
+    if (post.data.tags) {
+      post.data.tags.forEach((tag) => {
+        if (!tagMap.has(tag)) {
+          tagMap.set(tag, []);
+        }
+        tagMap.get(tag).push(post);
+      });
+    }
+  });
+  
+  return Array.from(tagMap.keys()).map((tag) => ({
+    params: { tags: tag },
+    props: { tag, posts: tagMap.get(tag) }
+  }));
+}
+
+const { tag, posts } = Astro.props;
+
+const PAGE_TITLE = "Tag #" + tag;
+---
+
+<PageLayout title={PAGE_TITLE} description={SITE_DESCRIPTION}>
+    <section class="flex items-center justify-between mt-8 md:mt-16 mb-12">
+        <div class="prose text-xl">
+            <h1>#{tag}</h1>
+            <p>{posts.length} posts</p>
+
+            <ul class="list-none p-0">
+            {posts.map((post: CollectionEntry<'blog'>) => (
+              <div class="prose">
+                {post.data.heroImage && (
+                  <a href={`/blog/${post.id}/`}>
+                    <Image width={720} src={post.data.heroImage} alt={post.data.description} class="rounded-lg" />
+                  </a>
+                )}
+            
+                <a href={`/blog/${post.id}/`}>
+                  <h2 class="">{post.data.title}</h2>
+                </a>
+                <p class="prose lg:prose-lg italic tracking-tighter text-muted-foreground">
+                  <FormattedDate date={post.data.pubDate} />
+                </p>
+                <div class="prose lg:prose-lg leading-relaxed md:text-lg line-clamp-4 text-muted-foreground">
+                  {post.data.description}
+                </div>
+                {post.data.tags && 
+                  <div class="text-sm text-muted-foreground">
+                    {post.data.tags.map((tag) => (
+                      <div class="mr-2 inline-block">
+                        <a href={`/tags/${tag}/`} class="tag-link">
+                          <span>#{tag}</span> 
+                        </a>
+                      </div>
+                    ))}	
+                  </div>
+                }
+              </div>
+
+
+
+
+                
+            ))}
+            </ul>
+        </div>
+    </section>
+</PageLayout>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = await getCollection('blog');
+const tagMap = new Map();
+
+posts.forEach((post) => {
+  if (post.data.tags) {
+    post.data.tags.forEach((tag) => {
+      if (!tagMap.has(tag)) {
+        tagMap.set(tag, 0);
+      }
+      tagMap.set(tag, tagMap.get(tag) + 1);
+    });
+  }
+});
+
+const tags = Array.from(tagMap.entries())
+  .sort((a, b) => b[1] - a[1])
+  .map(([tag, count]) => ({ tag, count }));
+
+const PAGE_TITLE = "All Tags";
+---
+
+<PageLayout title={PAGE_TITLE} description={SITE_DESCRIPTION}>
+    <section class="flex items-center justify-between mt-8 md:mt-16 mb-12">
+        <div class="prose text-xl">
+            <h1>{PAGE_TITLE}</h1>
+            <ul class="list-none p-0">
+            {tags.map(({ tag, count }) => (
+                <li>
+                <a href={`/tags/${tag}/`} class="tag-link">
+                  <span>#{tag}</span>
+                </a> 
+
+                <span class="tag-count">({count})</span>
+                </li>
+            ))}
+            </ul>
+        </div>
+    </section>
+</PageLayout>

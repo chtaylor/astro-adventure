@@ -1,7 +1,14 @@
 {
-  "name": "electrical-equator",
+  "name": "astro-adventure",
+  "version": "0.1.0",
+  "description": "Astro theme called Astro Adventure.",
+  "keywords": [
+    "astro",
+    "astro-theme"
+  ],
+  "author": "Chris Taylor <mail@chrisryantaylor.com>",
+  "license": "MIT",  
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -12,6 +19,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.1.1"
+    "@astrojs/mdx": "^7.0.3",
+    "@philnash/astro-pagination": "^0.7.0",
+    "@philnash/astro-related-content": "^0.2.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.1.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@tailwindcss/typography": "^0.5.20",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+
+import { getRelatedContent } from "virtual:astro-related-content";
+
+type Props = CollectionEntry<'blog'>;
+
+const { data, id } = Astro.props;
+
+const relatedContent = await getRelatedContent("blog", id);
+---
+
+<article class="prose lg:prose-xl mt-8 md:mt-16 mb-12 break-words">
+	<div class="title">
+		<div class="date">
+			<FormattedDate date={data.pubDate} />
+			{
+				data.updatedDate && (
+					<div class="last-updated-on">
+						Last updated on <FormattedDate date={data.updatedDate} />
+					</div>
+				)
+			}
+		</div>
+		<h1>{data.title}</h1>
+		<hr />
+	</div>
+	<slot />
+
+	{relatedContent.length > 0 && (
+	<div class="prose prose-xl">
+		<h2>Related Posts</h2>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+		{relatedContent.map((item) => (
+			<div class="flex flex-col rounded-2xl bg-black/10">
+			<div>
+				{item.entry.data.heroImage && <Image width={1020} src={item.entry.data.heroImage} alt={item.entry.data.description} class="not-prose m-0 rounded-t-lg" />}
+			</div>
+			<div class="flex flex-col p-4">
+				<a href={"/blog/" + item.entry.id}>
+					<span class="text-xl font-medium">{item.entry.data.title}</span>
+				</a>
+				<p class="text-base line-clamp-3">{item.entry.data.description}</p>
+				<div>
+					<FormattedDate date={item.entry.data.pubDate} class="text-sm font-medium"/>
+				</div>
+
+                {item.entry.data.tags && 
+                  <div class="text-sm text-muted-foreground">
+                    {item.entry.data.tags.map((tag) => (
+                      <div class="mr-2 inline-block">
+                        <a href={`/tags/${tag}/`} class="tag-link">
+                          <span>#{tag}</span> 
+                        </a>
+                      </div>
+                    ))}	
+                  </div>
+                }			
+
+				<a href={"/blog/" + item.entry.id}>
+					<span class="text-sm font-medium">Read Post</span>
+				</a>
+			</div>
+			</div>
+
+		))}
+		</div>
+	</div>
+	)}
+
+</article>
